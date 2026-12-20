@@ -52,7 +52,12 @@ This system is an end-to-end **smart motorcycle telematics, fault classification
 
 ## 3. How It Works
 
-### End-to-End Architecture Pipeline
+### System Block Diagram (Proposed Hardware Prototype & Bench Simulator)
+![System Block Diagram — CAN-OBD Smart Motorcycle Telematics & Predictive Safety System](docs/images/architecture_block_diagram.jpg)
+
+> *Note: **Option A (Real Motorcycle)** represents the future field-integration concept; **Option B (ECU Simulator)** is what this repository emulates 100% in software using virtual potentiometers, ESP32-1/2 node models, and `python-can VirtualBus`.*
+
+### End-to-End Software Simulation Pipeline
 ```text
 ┌─────────────────────────┐     12-bit ADC (0–4095)     ┌──────────────────────────────┐
 │   Virtual Sensors       │ ──────────────────────────► │  ESP32-1 Virtual ECU         │
