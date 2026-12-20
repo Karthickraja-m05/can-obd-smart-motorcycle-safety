@@ -202,9 +202,9 @@ Reference ESP32 Arduino sketches matching `CAN_MESSAGE_SPEC.md` are stored in [`
 ## 8. Team
 **Institution:** Chennai Institute of Technology
 
-| Name | Role | Individual Contributions |
-|---|---|---|
-| **Karthickraja** | Team Leader | `[PLACEHOLDER — Specify individual contributions]` |
-| **Bharath Raj** | Team Member | `[PLACEHOLDER — Specify individual contributions]` |
-| **Seyon Rhakesh** | Team Member | `[PLACEHOLDER — Specify individual contributions]` |
-| **Samarjith JN** | Team Member | `[PLACEHOLDER — Specify individual contributions]` |
+| Name | Role |
+|---|---|
+| **Karthickraja** | Team Leader |
+| **Bharath Raj** | Team Member |
+| **Seyon Rhakesh** | Team Member |
+| **Samarjith JN** | Team Member |
