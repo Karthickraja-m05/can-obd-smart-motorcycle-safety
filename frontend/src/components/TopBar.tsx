@@ -1,13 +1,17 @@
 import React from "react";
 import { RefreshCw, Wifi, WifiOff } from "lucide-react";
 import { WsConnectionState } from "../hooks/useBackendConnection";
+import type { ThemeMode } from "../hooks/useTheme";
 import { Stage1HeartbeatPacket } from "../types/telemetry";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface TopBarProps {
   wsState: WsConnectionState;
   latestPacket: Stage1HeartbeatPacket | null;
   lastRttMs: number | null;
   onPingWs: () => void;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
@@ -15,6 +19,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   latestPacket,
   lastRttMs,
   onPingWs,
+  theme,
+  onToggleTheme,
 }) => {
   const isConnected = wsState === "connected";
 
@@ -51,6 +57,8 @@ export const TopBar: React.FC<TopBarProps> = ({
           <RefreshCw size={14} />
           <span>Ping WS</span>
         </button>
+
+        <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       </div>
     </header>
   );

@@ -1,8 +1,11 @@
 import React, { useMemo, useState } from "react";
+import { BackgroundEffects } from "./components/BackgroundEffects";
 import { Sidebar } from "./components/Sidebar";
 import { TopBar } from "./components/TopBar";
 import { NAV_ITEMS } from "./data/navigation";
 import { useBackendConnection } from "./hooks/useBackendConnection";
+import { useCardTilt } from "./hooks/useCardTilt";
+import { useTheme } from "./hooks/useTheme";
 import { CanObdMonitorPage } from "./pages/CanObdMonitorPage";
 import { DemoModePage } from "./pages/DemoModePage";
 import { FaultHistoryPage } from "./pages/FaultHistoryPage";
@@ -18,6 +21,8 @@ import { NavSectionId } from "./types/telemetry";
 
 export const App: React.FC = () => {
   const [activeSection, setActiveSection] = useState<NavSectionId>("overview");
+  const { theme, toggleTheme } = useTheme();
+  useCardTilt();
   const {
     wsState,
     health,
@@ -61,6 +66,7 @@ export const App: React.FC = () => {
 
   return (
     <div className="app-shell">
+      <BackgroundEffects />
       <Sidebar activeSection={activeSection} onSelectSection={setActiveSection} />
 
       <div className="main-column">
@@ -69,6 +75,8 @@ export const App: React.FC = () => {
           latestPacket={latestPacket}
           lastRttMs={lastRttMs}
           onPingWs={sendWsPing}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
 
         <main className="content-area">
