@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="100%" height="280" role="img" aria-label="CAN-OBD Based Smart Motorcycle Telematics and Predictive Safety Monitoring System">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0e14" />
+      <stop offset="50%" stop-color="#121622" />
+      <stop offset="100%" stop-color="#0f1118" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="50%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="20%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowPurple" cx="82%" cy="72%" r="48%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="280" rx="20" fill="url(#bgGrad)" />
+  <rect width="1200" height="280" rx="20" fill="url(#gridPattern)" />
+  <rect width="1200" height="280" rx="20" fill="url(#glowCyan)" />
+  <rect width="1200" height="280" rx="20" fill="url(#glowPurple)" />
+  <rect x="2" y="2" width="1196" height="276" rx="18" fill="none" stroke="url(#accentGrad)" stroke-opacity="0.28" stroke-width="1.5" />
+
+  <!-- Decorative CAN Waveform -->
+  <path
+    d="M 40 232 L 190 232 L 205 212 L 222 246 L 238 220 L 252 232 L 950 232 L 966 212 L 982 246 L 998 220 L 1012 232 L 1160 232"
+    fill="none"
+    stroke="url(#accentGrad)"
+    stroke-width="2"
+    stroke-opacity="0.55"
+  />
+  <circle cx="205" cy="212" r="3.5" fill="#22d3ee">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="982" cy="246" r="3.5" fill="#8b5cf6">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Pill Tag -->
+  <rect x="380" y="34" width="440" height="30" rx="15" fill="#161b26" stroke="#22d3ee" stroke-opacity="0.4" />
+  <text x="600" y="54" text-anchor="middle" fill="#67e8f9" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.8">
+    PROTECTING TWO-WHEELER RIDERS &amp; PEDESTRIANS
+  </text>
+
+  <!-- Main Title -->
+  <text x="600" y="114" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="0.4">
+    CAN-OBD Smart Motorcycle Telematics
+  </text>
+  <text x="600" y="156" text-anchor="middle" fill="url(#accentGrad)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="0.4">
+    &amp; Predictive Safety Monitoring System
+  </text>
+
+  <!-- Subtitle -->
+  <text x="600" y="196" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15.5" font-weight="500">
+    Dual-ESP32 Software Simulation  •  python-can VirtualBus  •  Fail-Safe Risk Engine  •  Trend Early Warning
+  </text>
+</svg>
