@@ -200,9 +200,11 @@ Reference ESP32 Arduino sketches matching `CAN_MESSAGE_SPEC.md` are stored in [`
 ---
 
 ## 8. Team
-| Member | Role & Contributions |
-|---|---|
-| **Member 1** | `[PLACEHOLDER — Name, e.g., Embedded & CAN-OBD Architecture (ESP32-1/2, CAN Spec, Reference Firmware)]` |
-| **Member 2** | `[PLACEHOLDER — Name, e.g., Backend Simulation, Fault Detection & Predictive Trend Engine]` |
-| **Member 3** | `[PLACEHOLDER — Name, e.g., Dark Automotive Frontend HMI, Virtual Hardware SVG, Integration Testing]` |
-| **Member 4** | `[PLACEHOLDER — Optional Team Member Name & Role]` |
+**Institution:** Chennai Institute of Technology
+
+| Name | Role | Individual Contributions |
+|---|---|---|
+| **Karthickraja** | Team Leader | `[PLACEHOLDER — Specify individual contributions]` |
+| **Bharath Raj** | Team Member | `[PLACEHOLDER — Specify individual contributions]` |
+| **Seyon Rhakesh** | Team Member | `[PLACEHOLDER — Specify individual contributions]` |
+| **Samarjith JN** | Team Member | `[PLACEHOLDER — Specify individual contributions]` |
