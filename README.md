@@ -2,6 +2,8 @@
 
 **Hackathon Theme:** Protecting Two-Wheeler Riders and Pedestrians  
 **Submission Type:** Card 02 — Software Proof of Concept (100% Software Simulation + ESP32 Reference Firmware & Bench Architecture)  
+**Live Interactive Web App (Vercel):** https://can-obd-smart-motorcycle-safety.vercel.app/  
+**Live Backend API & Swagger (Render):** https://can-obd-smart-motorcycle-safety.onrender.com/docs *(note: free-tier Render instance may take ~30–50s to wake on first load after inactivity)*  
 **GitHub Repository:** https://github.com/Karthickraja-m05/can-obd-smart-motorcycle-safety  
 
 > **Honest Scope & Simulation Notice (For Evaluators)**  
