@@ -1,0 +1,4 @@
+id,timestamp,event_type,parameter,value,severity,recommended_action
+flt-00003,2026-12-20T15:09:11.162671+00:00,DATA_UNAVAILABLE,CAN Telemetry Link,STALE_TIMEOUT,DATA UNAVAILABLE,CAN telemetry stale or communication interrupted. Verify CAN link and ride with heightened visual vigilance.
+flt-00002,2026-12-20T15:09:11.112126+00:00,FAULT,Coolant Temperature,110.50 °C,CRITICAL,"Pull over safely, stop riding to prevent overheating, and inspect coolant level."
+flt-00001,2026-12-20T15:09:11.097124+00:00,FAULT,Coolant Temperature,100.00 °C,WARNING,"Reduce high-RPM load, avoid heavy traffic idling, and monitor temperature."
