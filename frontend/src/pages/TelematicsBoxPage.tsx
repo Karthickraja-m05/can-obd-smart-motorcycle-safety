@@ -20,6 +20,7 @@ import {
   YAxis,
 } from "recharts";
 import { WsConnectionState } from "../hooks/useBackendConnection";
+import { apiUrl } from "../config/api";
 import { TelematicsControlAction, TelematicsSnapshot } from "../types/telemetry";
 
 interface TelematicsBoxPageProps {
@@ -148,7 +149,7 @@ export const TelematicsBoxPage: React.FC<TelematicsBoxPageProps> = ({
               <span>Clear Buffers</span>
             </button>
 
-            <a className="btn-secondary" href="/api/export/sensors.csv" download="sensor_readings.csv">
+            <a className="btn-secondary" href={apiUrl("/api/export/sensors.csv")} download="sensor_readings.csv">
               <Download size={15} />
               <span>Export CSV</span>
             </a>

@@ -1,5 +1,6 @@
 import React from "react";
 import { CheckCircle2, Clock, Cpu, Download, Radio, Server, ShieldCheck } from "lucide-react";
+import { apiUrl } from "../config/api";
 import {
   Area,
   AreaChart,
@@ -200,15 +201,15 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
             <p>Download live CAN-decoded sensor readings, VirtualBus frame logs, and fault history</p>
           </div>
           <div className="ecu-actions">
-            <a className="btn-secondary" href="/api/export/sensors.csv" download="sensor_readings.csv">
+            <a className="btn-secondary" href={apiUrl("/api/export/sensors.csv")} download="sensor_readings.csv">
               <Download size={14} />
               <span>Sensor Readings CSV</span>
             </a>
-            <a className="btn-secondary" href="/api/export/can-logs.csv" download="can_logs.csv">
+            <a className="btn-secondary" href={apiUrl("/api/export/can-logs.csv")} download="can_logs.csv">
               <Download size={14} />
               <span>CAN Logs CSV</span>
             </a>
-            <a className="btn-secondary" href="/api/export/fault-history.csv" download="fault_history.csv">
+            <a className="btn-secondary" href={apiUrl("/api/export/fault-history.csv")} download="fault_history.csv">
               <Download size={14} />
               <span>Fault History CSV</span>
             </a>

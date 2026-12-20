@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { apiUrl, wsUrl } from "../config/api";
 import {
   CANControlAction,
   CANStateSnapshot,
@@ -23,11 +24,6 @@ import {
 } from "../types/telemetry";
 
 export type WsConnectionState = "connecting" | "connected" | "disconnected";
-
-function getWsUrl(): string {
-  const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-  return `${protocol}//${window.location.host}/ws/telemetry`;
-}
 
 export function useBackendConnection() {
   const [wsState, setWsState] = useState<WsConnectionState>("connecting");
@@ -57,15 +53,15 @@ export function useBackendConnection() {
   const fetchInitialData = useCallback(async () => {
     try {
       const [healthRes, overviewRes, ecuRes, canRes, tboxRes, faultRes, predRes, hwRes, demoRes] = await Promise.all([
-        fetch("/api/health"),
-        fetch("/api/system/overview"),
-        fetch("/api/ecu/state"),
-        fetch("/api/can/state"),
-        fetch("/api/telematics/state"),
-        fetch("/api/faults/state"),
-        fetch("/api/predictive/state"),
-        fetch("/api/hardware/state"),
-        fetch("/api/demo/state"),
+        fetch(apiUrl("/api/health")),
+        fetch(apiUrl("/api/system/overview")),
+        fetch(apiUrl("/api/ecu/state")),
+        fetch(apiUrl("/api/can/state")),
+        fetch(apiUrl("/api/telematics/state")),
+        fetch(apiUrl("/api/faults/state")),
+        fetch(apiUrl("/api/predictive/state")),
+        fetch(apiUrl("/api/hardware/state")),
+        fetch(apiUrl("/api/demo/state")),
       ]);
       if (
         !healthRes.ok ||
@@ -109,7 +105,7 @@ export function useBackendConnection() {
   const testVirtualBus = useCallback(async (): Promise<VirtualBusStatus | null> => {
     setIsTestingBus(true);
     try {
-      const res = await fetch("/api/system/ping-bus", { method: "POST" });
+      const res = await fetch(apiUrl("/api/system/ping-bus"), { method: "POST" });
       if (!res.ok) {
         throw new Error(`VirtualBus test failed (HTTP ${res.status})`);
       }
@@ -149,7 +145,7 @@ export function useBackendConnection() {
       return;
     }
     try {
-      const res = await fetch("/api/ecu/inputs", {
+      const res = await fetch(apiUrl("/api/ecu/inputs"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(inputs),
@@ -174,7 +170,7 @@ export function useBackendConnection() {
       return;
     }
     try {
-      const res = await fetch("/api/ecu/command", {
+      const res = await fetch(apiUrl("/api/ecu/command"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ command }),
@@ -200,7 +196,7 @@ export function useBackendConnection() {
       return;
     }
     try {
-      const res = await fetch("/api/can/control", {
+      const res = await fetch(apiUrl("/api/can/control"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action }),
@@ -226,7 +222,7 @@ export function useBackendConnection() {
       return;
     }
     try {
-      const res = await fetch("/api/can/obd-request", {
+      const res = await fetch(apiUrl("/api/can/obd-request"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ pid }),
@@ -256,7 +252,7 @@ export function useBackendConnection() {
         return;
       }
       try {
-        const res = await fetch("/api/telematics/control", {
+        const res = await fetch(apiUrl("/api/telematics/control"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ action, timeout_sec: timeoutSec }),
@@ -284,7 +280,7 @@ export function useBackendConnection() {
       return;
     }
     try {
-      const res = await fetch("/api/faults/thresholds", {
+      const res = await fetch(apiUrl("/api/faults/thresholds"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updates),
@@ -307,7 +303,7 @@ export function useBackendConnection() {
       return;
     }
     try {
-      const res = await fetch("/api/faults/thresholds", {
+      const res = await fetch(apiUrl("/api/faults/thresholds"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ reset: true }),
@@ -327,7 +323,7 @@ export function useBackendConnection() {
       return;
     }
     try {
-      const res = await fetch("/api/faults/clear", { method: "POST" });
+      const res = await fetch(apiUrl("/api/faults/clear"), { method: "POST" });
       if (res.ok) {
         setFaultState(await res.json());
       }
@@ -348,7 +344,7 @@ export function useBackendConnection() {
       return;
     }
     try {
-      const res = await fetch("/api/predictive/config", {
+      const res = await fetch(apiUrl("/api/predictive/config"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updates),
@@ -371,7 +367,7 @@ export function useBackendConnection() {
       return;
     }
     try {
-      const res = await fetch("/api/predictive/config", {
+      const res = await fetch(apiUrl("/api/predictive/config"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ reset: true }),
@@ -391,7 +387,7 @@ export function useBackendConnection() {
       return;
     }
     try {
-      const res = await fetch("/api/predictive/clear", { method: "POST" });
+      const res = await fetch(apiUrl("/api/predictive/clear"), { method: "POST" });
       if (res.ok) {
         setPredictiveState(await res.json());
       }
@@ -412,7 +408,7 @@ export function useBackendConnection() {
       return;
     }
     try {
-      const res = await fetch("/api/demo/control", {
+      const res = await fetch(apiUrl("/api/demo/control"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action, scenario_id: scenarioId }),
@@ -436,7 +432,7 @@ export function useBackendConnection() {
     const connect = () => {
       if (disposed) return;
       setWsState("connecting");
-      const ws = new WebSocket(getWsUrl());
+      const ws = new WebSocket(wsUrl("/ws/telemetry"));
       wsRef.current = ws;
 
       ws.onopen = () => {

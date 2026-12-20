@@ -10,6 +10,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { WsConnectionState } from "../hooks/useBackendConnection";
+import { apiUrl } from "../config/api";
 import { FaultStateSnapshot, FaultThresholdsConfig } from "../types/telemetry";
 
 interface FaultHistoryPageProps {
@@ -111,7 +112,7 @@ export const FaultHistoryPage: React.FC<FaultHistoryPageProps> = ({
           </div>
 
           <div className="ecu-actions">
-            <a className="btn-secondary" href="/api/export/fault-history.csv" download="fault_history.csv">
+            <a className="btn-secondary" href={apiUrl("/api/export/fault-history.csv")} download="fault_history.csv">
               <Download size={15} />
               <span>Export CSV</span>
             </a>

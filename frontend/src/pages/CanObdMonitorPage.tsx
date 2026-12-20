@@ -11,6 +11,7 @@ import {
   Unplug,
 } from "lucide-react";
 import { WsConnectionState } from "../hooks/useBackendConnection";
+import { apiUrl } from "../config/api";
 import { CANControlAction, CANStateSnapshot, OBDPidCode } from "../types/telemetry";
 
 interface CanObdMonitorPageProps {
@@ -159,7 +160,7 @@ export const CanObdMonitorPage: React.FC<CanObdMonitorPageProps> = ({
               <span>Clear Log</span>
             </button>
 
-            <a className="btn-secondary" href="/api/export/can-logs.csv" download="can_logs.csv">
+            <a className="btn-secondary" href={apiUrl("/api/export/can-logs.csv")} download="can_logs.csv">
               <Download size={15} />
               <span>Export CSV</span>
             </a>
