@@ -6,6 +6,9 @@
 
 <div align="center">
 
+[![Live Website](https://img.shields.io/badge/Live%20Website-can--obd--smart--motorcycle--safety.vercel.app-06b6d4?style=for-the-badge&logo=vercel&logoColor=white)](https://can-obd-smart-motorcycle-safety.vercel.app/)
+[![Backend API](https://img.shields.io/badge/Backend%20Swagger-Render%20API-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://can-obd-smart-motorcycle-safety.onrender.com/docs)
+
 ![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/Backend-FastAPI%20%7C%20WebSocket-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![Frontend](https://img.shields.io/badge/Frontend-React%20%7C%20TypeScript%20%7C%20Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black)
@@ -13,6 +16,8 @@
 ![Tests](https://img.shields.io/badge/Pytest-30%2F30%20Passing-brightgreen?style=for-the-badge)
 ![Lead Time](https://img.shields.io/badge/Early%20Warning-12.0s%20Lead%20Time-success?style=for-the-badge)
 ![Theme](https://img.shields.io/badge/Theme-Two--Wheeler%20%26%20Pedestrian%20Safety-red?style=for-the-badge)
+
+**🌐 Live Website:** [https://can-obd-smart-motorcycle-safety.vercel.app/](https://can-obd-smart-motorcycle-safety.vercel.app/)
 
 </div>
 
