@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="End-to-End System Architecture for CAN-OBD Smart Motorcycle Telematics and Predictive Safety System">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0e14" />
+      <stop offset="100%" stop-color="#111622" />
+    </linearGradient>
+    <linearGradient id="busRail" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="50%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+    <pattern id="archGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.05" stroke-width="1" />
+    </pattern>
+    <marker id="arrowCyan" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#22d3ee" />
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#a78bfa" />
+    </marker>
+    <marker id="arrowEmerald" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#34d399" />
+    </marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#fbbf24" />
+    </marker>
+  </defs>
+
+  <!-- Background Frame -->
+  <rect width="1200" height="720" rx="20" fill="url(#canvasBg)" />
+  <rect width="1200" height="720" rx="20" fill="url(#archGrid)" />
+  <rect x="2" y="2" width="1196" height="716" rx="18" fill="none" stroke="#334155" stroke-opacity="0.55" stroke-width="1.5" />
+
+  <!-- Title Bar -->
+  <text x="40" y="46" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="800">
+    System Architecture — CAN-OBD Smart Motorcycle Telematics &amp; Predictive Safety
+  </text>
+  <text x="40" y="70" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">
+    Decoupled two-node embedded model: ESP32-1 (ECU TX) communicates strictly over python-can VirtualBus with ESP32-2 (Telematics RX)
+  </text>
+  <rect x="945" y="28" width="215" height="32" rx="16" fill="#161d2b" stroke="#22d3ee" stroke-opacity="0.45" />
+  <text x="1052" y="49" text-anchor="middle" fill="#67e8f9" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700">
+    100% SOFTWARE SIMULATION
+  </text>
+
+  <!-- LAYER 1: SENSORS -> ESP32-1 -> CAN ENCODER -->
+  <text x="40" y="108" fill="#22d3ee" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4">
+    1. SENSING &amp; ECU TRANSMISSION NODE (ESP32-1)
+  </text>
+
+  <!-- Box 1: Virtual Sensors -->
+  <rect x="40" y="122" width="320" height="122" rx="14" fill="#141a24" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="1.5" />
+  <rect x="40" y="122" width="320" height="28" rx="14" fill="#0e2938" />
+  <text x="58" y="141" fill="#67e8f9" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">
+    Virtual Sensors (Simulated ADC)
+  </text>
+  <text x="58" y="170" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Coolant Temp (GPIO 34 · 60–130 °C)</text>
+  <text x="58" y="191" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Oil Pressure (GPIO 35 · 0–5 bar)</text>
+  <text x="58" y="212" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Brake Pad (GPIO 32 · 0–100%)</text>
+  <text x="58" y="233" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">+ Speed (0–160), RPM (0–12k), Battery (9–15V)</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="362" y1="183" x2="424" y2="183" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arrowCyan)" />
+  <text x="393" y="174" text-anchor="middle" fill="#94a3b8" font-family="Consolas, monospace" font-size="10.5">0–4095</text>
+
+  <!-- Box 2: ESP32-1 ECU -->
+  <rect x="434" y="122" width="320" height="122" rx="14" fill="#141a24" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="1.5" />
+  <rect x="434" y="122" width="320" height="28" rx="14" fill="#0e2938" />
+  <text x="452" y="141" fill="#67e8f9" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">
+    ESP32-1 Virtual ECU (simulation/ecu_esp32.py)
+  </text>
+  <text x="452" y="170" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• 12-bit ADC to physical conversion formulas</text>
+  <text x="452" y="191" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• 1 Hz telemetry loop + serial TX console log</text>
+  <text x="452" y="212" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Engine lifecycle: Start / Stop / Reset</text>
+  <text x="452" y="233" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">Outputs timestamped sensor frames</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="756" y1="183" x2="818" y2="183" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arrowCyan)" />
+  <text x="787" y="174" text-anchor="middle" fill="#94a3b8" font-family="Consolas, monospace" font-size="10.5">1 Hz</text>
+
+  <!-- Box 3: CAN Frame Encoder -->
+  <rect x="828" y="122" width="332" height="122" rx="14" fill="#141a24" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.5" />
+  <rect x="828" y="122" width="332" height="28" rx="14" fill="#231942" />
+  <text x="846" y="141" fill="#ddd6fe" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">
+    CAN-OBD Encoder (simulation/can_obd.py)
+  </text>
+  <text x="846" y="170" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Custom IDs 0x101–0x106 (DLC = 2, uint16 BE)</text>
+  <text x="846" y="191" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• ×100 fixed-point scaling (RPM ×1 integer)</text>
+  <text x="846" y="212" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Mode 01 OBD-II demo (0x7DF → 0x7E8)</text>
+  <text x="846" y="233" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">Separate diagnostic poll for PID 0x05 / 0x0C / 0x0D</text>
+
+  <!-- Vertical TX Drop to VirtualBus -->
+  <line x1="994" y1="244" x2="994" y2="278" stroke="#a78bfa" stroke-width="2.4" marker-end="url(#arrowPurple)" />
+  <text x="1008" y="266" fill="#c4b5fd" font-family="Consolas, monospace" font-size="11">CAN TX Frames</text>
+
+  <!-- LAYER 2: PYTHON-CAN VIRTUALBUS -->
+  <rect x="40" y="286" width="1120" height="58" rx="14" fill="#171b28" stroke="url(#busRail)" stroke-width="2" />
+  <text x="64" y="311" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="800">
+    2. Software CAN Network — python-can VirtualBus (CAN-H / CAN-L Bench Model)
+  </text>
+  <text x="64" y="331" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">
+    Shared in-process virtual CAN channel · Conceptual SN65HVD230 transceivers + 120 Ω bench terminators · Disconnect / Pause fault injection support
+  </text>
+
+  <!-- Vertical RX Drop from VirtualBus to Telematics Box -->
+  <line x1="205" y1="344" x2="205" y2="380" stroke="#34d399" stroke-width="2.4" marker-end="url(#arrowEmerald)" />
+  <text x="220" y="367" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">CAN RX Only (Zero UI Shortcut)</text>
+
+  <!-- LAYER 3: ESP32-2 TELEMATICS + FAULT ENGINE + PREDICTIVE ENGINE -->
+  <text x="40" y="400" fill="#34d399" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4">
+    3. ISOLATED RECEIVER, FAULT CLASSIFICATION &amp; TREND ANALYSIS (ESP32-2)
+  </text>
+
+  <!-- Box 4: ESP32-2 Receiver -->
+  <rect x="40" y="414" width="335" height="128" rx="14" fill="#141a24" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.5" />
+  <rect x="40" y="414" width="335" height="28" rx="14" fill="#0d2e26" />
+  <text x="58" y="433" fill="#6ee7b7" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">
+    ESP32-2 Telematics Box (telematics_box.py)
+  </text>
+  <text x="58" y="462" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Validates CAN IDs, DLC = 2 &amp; sensor ranges</text>
+  <text x="58" y="483" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Rejects unknown IDs &amp; malformed frames</text>
+  <text x="58" y="504" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Detects stale/missing bus after 3.0 s timeout</text>
+  <text x="58" y="525" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">Maintains 60-sample rolling telemetry history</text>
+
+  <!-- Split Arrows from ESP32-2 to Faults & Predictive -->
+  <line x1="375" y1="478" x2="430" y2="478" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrowEmerald)" />
+
+  <!-- Box 5A: Fault Detector -->
+  <rect x="438" y="414" width="340" height="128" rx="14" fill="#141a24" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.5" />
+  <rect x="438" y="414" width="340" height="28" rx="14" fill="#33260c" />
+  <text x="456" y="433" fill="#fde68a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">
+    Fault &amp; Risk Classifier (fault_detector.py)
+  </text>
+  <text x="456" y="462" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Worst-case severity: Green / Yellow / Red</text>
+  <text x="456" y="483" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Missing bus → DATA UNAVAILABLE (fail-safe)</text>
+  <text x="456" y="504" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Suppresses oil/volt faults when engine is OFF</text>
+  <text x="456" y="525" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">Deduplicates alerts + logs recovery timestamps</text>
+
+  <!-- Arrow 5A -> 5B -->
+  <line x1="778" y1="478" x2="824" y2="478" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arrowAmber)" />
+
+  <!-- Box 5B: Predictive Trend Analyzer -->
+  <rect x="832" y="414" width="328" height="128" rx="14" fill="#141a24" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.5" />
+  <rect x="832" y="414" width="328" height="28" rx="14" fill="#231942" />
+  <text x="850" y="433" fill="#ddd6fe" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">
+    Predictive Engine (predictive_analytics.py)
+  </text>
+  <text x="850" y="462" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Moving average + OLS linear regression</text>
+  <text x="850" y="483" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Requires ≥ 10 valid samples before forecast</text>
+  <text x="850" y="504" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• 30 s horizon &amp; Time-to-Critical estimate</text>
+  <text x="850" y="525" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">Detects rapid temp climb, oil/volt drop &amp; brake wear</text>
+
+  <!-- Vertical Drop to API/WS Outputs -->
+  <line x1="600" y1="542" x2="600" y2="572" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arrowCyan)" />
+  <line x1="205" y1="556" x2="995" y2="556" stroke="#475569" stroke-width="1.5" />
+  <line x1="205" y1="556" x2="205" y2="574" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arrowCyan)" />
+  <line x1="995" y1="556" x2="995" y2="574" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arrowCyan)" />
+
+  <!-- LAYER 4: FASTAPI + WEBSOCKET -> RIDER OUTPUTS -->
+  <rect x="40" y="582" width="350" height="84" rx="14" fill="#141a24" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="58" y="608" fill="#67e8f9" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700">
+    Virtual Hardware Bench Outputs
+  </text>
+  <text x="58" y="631" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">• SSD1306 I2C OLED Display (GPIO 21/22)</text>
+  <text x="58" y="650" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">• G/Y/R Risk LEDs (GPIO 25–27) + Web Audio Buzzer</text>
+
+  <rect x="425" y="582" width="350" height="84" rx="14" fill="#141a24" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="443" y="608" fill="#67e8f9" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700">
+    Rider Dashboard &amp; Smartphone Preview
+  </text>
+  <text x="443" y="631" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">• FastAPI REST + 1 Hz WebSocket (/ws/telemetry)</text>
+  <text x="443" y="650" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">• Gauges, Recharts Trends, Emulated BLE App View</text>
+
+  <rect x="810" y="582" width="350" height="84" rx="14" fill="#141a24" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="828" y="608" fill="#67e8f9" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700">
+    Demo Engine &amp; Evidence Export
+  </text>
+  <text x="828" y="631" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">• 8 Fault Scenarios + &lt;70 s Automated Presentation</text>
+  <text x="828" y="650" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">• CSV Export: sensors, CAN logs &amp; fault history</text>
+
+  <!-- Footer Note -->
+  <text x="600" y="698" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">
+    Advisory monitoring system only — no automatic throttle, ignition cut, or braking intervention · Reference ESP32 Arduino sketches included in firmware_references/
+  </text>
+</svg>
