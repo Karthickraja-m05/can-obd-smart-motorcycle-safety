@@ -1,0 +1,28 @@
+name: Keep Render Backend Awake
+
+on:
+  schedule:
+    # Ping every 10 minutes to reduce Render free-tier 15-minute idle sleep
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: keep-render-awake
+  cancel-in-progress: true
+
+jobs:
+  ping-render-health:
+    name: Ping Render /api/health
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Wake or keep Render backend warm
+        run: |
+          BODY_AND_STATUS=$(curl -sS --retry 3 --retry-delay 10 --max-time 70 -w "\nHTTP_STATUS:%{http_code}" "https://can-obd-smart-motorcycle-safety.onrender.com/api/health")
+          STATUS=$(printf "%s" "$BODY_AND_STATUS" | awk -F: '/HTTP_STATUS:/ {print $2}')
+          BODY=$(printf "%s" "$BODY_AND_STATUS" | sed '/HTTP_STATUS:/d')
+          echo "Status: $STATUS"
+          echo "Response: $BODY"
+          test "$STATUS" = "200"
